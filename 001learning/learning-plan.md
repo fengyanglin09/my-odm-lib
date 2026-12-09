@@ -14,12 +14,21 @@ Work through one small milestone at a time. For each milestone, explain the purp
 
 A sample has an identifier, a QC result, measurements, and a review result. The first version evaluates one sample using these rules in order:
 
-| Condition | Result |
-| --- | --- |
-| QC fails | `HOLD` |
-| QC passes, but there are not exactly two measurements | `REPEAT` |
-| QC passes, there are exactly two measurements, and their average is below 10 | `LOW` |
-| QC passes, there are exactly two measurements, and their average is at least 10 | `HIGH` |
+### QC fails
+
+`HOLD`
+
+### QC passes, but there are not exactly two measurements
+
+`REPEAT`
+
+### QC passes, there are exactly two measurements, and their average is below 10
+
+`LOW`
+
+### QC passes, there are exactly two measurements, and their average is at least 10
+
+`HIGH`
 
 QC and measurement-count checks must prevent later classification from overwriting `HOLD` or `REPEAT`. We will define behavior for missing or invalid inputs before expanding the model. Later, a plate will contain multiple samples and the decision service will evaluate the batch.
 
@@ -30,7 +39,9 @@ my-odm-lib/
 ├── .gitignore
 ├── .project                   # Eclipse general project for the repository root
 ├── 001learning/
-│   └── learning-plan.md
+│   ├── learning-plan.md
+│   ├── milestone-01-odm-foundations.md
+│   └── milestone-02-java-xom.md
 ├── sampleReviewXOM/           # Java data model and calculation helpers
 │   └── src/
 ├── sampleReviewRules/         # Planned ODM main rule project
@@ -59,15 +70,21 @@ The branch shown during setup was `master`. We can keep that name, or deliberate
 
 ## Milestone 1 — Learn the Eclipse layout and finish the scaffold
 
-Learn the difference between a workspace, repository, project, perspective, and view. Practice Project Explorer, Git Repositories, Git Staging, Problems, and Console. Distinguish old NERDS project errors from errors in the learning application.
+**Lesson:** [Understand ODM and finish the project setup](milestone-01-odm-foundations.md). Start here for XOM, BOM, vocabulary, mapping, and the Eclipse setup walkthrough.
+
+**Progress note (2026-12-09):** the Java XOM and repository setup are present. `sampleReviewRules` was not found inside this repository during the lesson check, so creation/linking of the rule project remains unverified. Complete the Milestone 1 lesson and its setup checklist before moving to Milestone 2. BOM generation remains in Milestone 3, after the Java classes exist.
+
+Learn how the Java XOM, business object model (BOM), vocabulary, and rules work together. Also learn the difference between a workspace, repository, project, perspective, and view. Practice Project Explorer, Git Repositories, Git Staging, Problems, and Console. Distinguish old NERDS project errors from errors in the learning application.
 
 Create an ODM **Main Rule Project** named `sampleReviewRules` at `my-odm-lib/sampleReviewRules`. Add `sampleReviewXOM` as its required Java execution object model. Save BOM generation until the Java classes exist.
 
-**Completion check:** both learning projects are registered in Eclipse, both are inside the same Git checkout, and the rule project references the XOM project.
+**Completion check:** explain XOM, BOM, and mapping using the Sample example; confirm both learning projects are registered in Eclipse inside the same Git checkout and the rule project references the XOM project. A generated BOM is not required at this milestone.
 
 Suggested commit: `Create Sample Review rule project and link XOM`.
 
 ## Milestone 2 — Create the Java execution object model (XOM)
+
+**Lesson:** [Build the Java execution object model](milestone-02-java-xom.md). Follow its Eclipse steps, code examples, experiments, and completion checklist.
 
 Learn how to create a Java package and class, add fields and methods, generate getters and setters, and run a small Java program. Create a `Sample` class with the inputs and outputs needed by the initial decision service. Choose simple types and define initial values explicitly.
 
@@ -121,13 +138,103 @@ Add a `Plate` model containing samples. Introduce a subflow or another suitable 
 
 **Completion check:** a plate with mixed samples gets the correct independent result for every sample, including an empty-plate case. No result or iterator state leaks between executions.
 
-## Milestone 9 — Publish and deploy to the development environment
+## Cloud tools and the rule lifecycle
 
-Explain the roles of Rule Designer, Decision Center, and Rule Execution Server. Verify the cloud runtime version, the compatible XOM Java target, and available permissions before configuring deployment. The Java version used to run Eclipse does not by itself establish what bytecode the deployment server accepts.
+### Build the Java model, vocabulary, and decision-service structure
 
-Use a dedicated learning decision service in the development environment. Practice synchronization with Decision Center if the account supports it, create a deployment configuration, deploy a RuleApp and any required XOM, and call the decision service endpoint. Keep credentials outside Git.
+Rule Designer in Eclipse
 
-**Completion check:** a known test input sent to the deployed development service returns the same expected result as local execution.
+### Browse and edit published business rules
+
+Development environment → Decision Center Business Console
+
+### Inspect deployed RuleApps and ruleset versions
+
+Rule Execution Server in the relevant environment
+
+### Try an execution request and inspect its response
+
+A deployed ruleset's REST testing interface in Rule Execution Server
+
+### Run integration checks against a separately deployed version
+
+Test environment → Rule Execution Server
+
+To see existing rule source, open **Decision Center → Library**, select a decision service, open its branch or release/activity, and browse **Decision Artifacts**. The visible services and editing actions depend on permissions. A service in GitHub is not automatically present in Decision Center.
+
+Business users create action rules and decision tables using the vocabulary prepared by developers. For example, an author can change the classification threshold without editing Java. New data concepts may still require developer changes to the XOM and BOM. Think of Decision Center as the recipe workshop and Rule Execution Server as the kitchen using a published recipe.
+
+```text
+Author rules → Test rules → Deploy a version
+                                  ↓
+Application sends sample data → ODM evaluates it → Application receives results
+```
+
+Publishing makes source artifacts available in Decision Center. Deploying builds and installs executable rules on an execution server. Calling the execution API sends input data to those deployed rules and receives a decision. An ordinary execution request does not upload new rule definitions.
+
+For Sample Review, inputs include QC status and measurements; outputs include the review result. The decision operation defines the inputs and outputs. After deployment, ODM exposes an execution endpoint, so this exercise does not require a custom web controller.
+
+The authenticated execution call uses HTTP POST. We will obtain the real URL and request/response format from the deployed ruleset's **Hosted Transparent Decision Services (HTDS)** description and REST testing options. The endpoint identifies the environment and ruleset, with explicit RuleApp and ruleset versions for repeatable exercises. Exact UI labels and supported descriptions depend on the server version.
+
+The cloud Test environment is suitable for testing deployed services, subject to account access. It is separate from Decision Center test suites, which compare rule results against expected scenarios during authoring. We will use both: rule tests before deployment and integration tests against the deployed Test endpoint.
+
+References: [IBM decision artifacts](https://www.ibm.com/docs/en/odmoc?topic=rules-decision-artifacts), [Decision Center testing](https://www.ibm.com/docs/en/odmoc?topic=services-testing-simulation-in-decision-center), and [cloud execution API](https://www.ibm.com/docs/en/odmoc?topic=rulesets-using-rest-api-call-ruleset).
+
+## Milestone 9 — Explore the cloud
+
+Browse existing services read-only. Use Decision Center to inspect business-rule source, and Rule Execution Server to inspect deployed versions. Record the distinction between authoring, publishing, deployment, and execution in learning notes.
+
+Verify the cloud runtime version, the compatible XOM Java target, and the account's viewing, authoring, deployment, and execution permissions. The Java version used to run Eclipse does not by itself establish what bytecode the deployment server accepts. Visible portal tiles do not establish permission to perform every action.
+
+**Completion checks:**
+
+- [ ] Locate an accessible decision service and inspect its rules or decision tables without changing them.
+- [ ] Locate a deployed RuleApp and ruleset and identify their versions.
+- [ ] Record which Development and Test actions the account supports and any access gaps.
+- [ ] Explain where authoring source lives and where executable rules run.
+
+## Milestone 10 — Publish and author in Decision Center
+
+Publish our dedicated Sample Review decision service from Rule Designer. Use an isolated learning branch in Decision Center to create or edit an action rule and a decision table with the prepared business vocabulary. Run a test suite against explicit expected results and inspect change history.
+
+Synchronize the selected changes back to Eclipse, review them, and commit them in Git. Decision Center branches and Git branches are separate histories; publishing or synchronizing does not automatically create a Git commit or push. Editing rule source also does not automatically replace an already deployed ruleset.
+
+**Completion checks:**
+
+- [ ] Find Sample Review in the Decision Center Library.
+- [ ] Author a rule change and inspect its history.
+- [ ] Run a passing test suite, including the threshold boundary.
+- [ ] Synchronize the change back to Eclipse and review its Git diff.
+
+## Milestone 11 — Deploy and call the Development API
+
+Create a deployment configuration for the dedicated learning service, including its decision operation, explicit versions, Development target, and required XOM. Deploy it and inspect the resulting RuleApp and ruleset in Rule Execution Server.
+
+Open the ruleset's HTDS description/testing options and inspect the generated input/output contract. Execute a known JSON request in the console, then repeat it with curl using the actual endpoint and supported service authentication. Explain the difference between an execution API and APIs for managing or deploying rules.
+
+Save example payloads, expected responses, and commands with credential placeholders under the learning notes. Use synthetic inputs and keep credentials outside Git. Record the deployed versions so results can be reproduced.
+
+**Completion checks:**
+
+- [ ] Identify the exact Development execution endpoint and versions.
+- [ ] Run the same input through the console and curl and compare decisions.
+- [ ] Verify QC failure, wrong measurement count, and averages below, equal to, and above 10 against local expectations.
+- [ ] Explain which parts of the request are business inputs and which concern authentication or execution metadata.
+
+## Milestone 12 — Validate in Test
+
+Deploy the same validated decision-service version and required XOM to the Test environment through the appropriate deployment configuration. Confirm the destination and installed versions. Run the same synthetic cases against the Test endpoint and compare their decision outputs with Development and local execution.
+
+Next, make a controlled threshold change in the learning authoring branch. Demonstrate that saving source changes alone leaves the previously deployed version's behavior unchanged. Test the new rule, deploy an explicitly identified new version to Development and then Test, and call that version to observe the intended change. Use boundary cases that distinguish the old and new thresholds.
+
+**Completion checks:**
+
+- [ ] Confirm the baseline service version is deployed in Test.
+- [ ] Match baseline outputs across local, Development, and Test runs.
+- [ ] Demonstrate that an undeployed source change does not change the deployed baseline's results.
+- [ ] Trace the changed result to its source revision, tests, deployment, and executed version.
+
+Use our dedicated learning service for all changes. Existing shared services remain read-only, and Production deployment is outside this course. Actual URLs, authentication details, permissions, and runtime compatibility will be verified during the cloud lessons rather than inferred from the portal screenshot.
 
 ## Git practice throughout the course
 
@@ -162,7 +269,14 @@ For each milestone, add a short Markdown note under `001learning` containing:
 - [IBM ODM 9.6 — Define a Java XOM](https://www.ibm.com/docs/en/odm/9.6.0?topic=project-defining-java-xom)
 - [IBM ODM 9.6 — Create an action rule](https://www.ibm.com/docs/en/odm/9.6.0?topic=rules-creating-action-rule)
 - [IBM ODM 9.6 — Create a ruleflow](https://www.ibm.com/docs/en/odm/9.6.0?topic=ruleflows-creating-ruleflow)
+- [IBM Cloud — Publish to Decision Center](https://www.ibm.com/docs/en/odmoc?topic=designer-task-6-publishing-decision-center)
+- [IBM Cloud — Decision artifacts and business-rule authoring](https://www.ibm.com/docs/en/odmoc?topic=rules-decision-artifacts)
+- [IBM Cloud — Testing and simulation in Decision Center](https://www.ibm.com/docs/en/odmoc?topic=services-testing-simulation-in-decision-center)
+- [IBM Cloud — Deploy from Decision Center](https://www.ibm.com/docs/en/odmoc?topic=applications-deploying-from-decision-center)
+- [IBM Cloud — Test in the execution server and deploy to Test](https://www.ibm.com/docs/en/odmoc?topic=cloud-task-5-testing-in-execution-server)
+- [IBM ODM 9.6 — Test ruleset REST execution](https://www.ibm.com/docs/en/odm/9.6.0?topic=rulesets-testing-ruleset-rest-execution)
+- [IBM Cloud — Call a ruleset through REST](https://www.ibm.com/docs/en/odmoc?topic=rulesets-using-rest-api-call-ruleset)
 - [Eclipse — Project Explorer](https://help.eclipse.org/latest/topic/org.eclipse.platform.doc.user/reference/ref-27.htm)
 - [Eclipse EGit — Git tasks](https://help.eclipse.org/latest/topic/org.eclipse.egit.doc/help/EGit/User_Guide/Tasks.html)
 
-**Next session:** create `sampleReviewRules`, connect it to `sampleReviewXOM`, and inspect the generated project structure before writing the first Java class.
+**Next session:** follow [Milestone 1 — Understand ODM and finish the project setup](milestone-01-odm-foundations.md). Read the XOM/BOM example, create `sampleReviewRules`, and verify its Java XOM reference. Then continue to the [Milestone 2 Java lesson](milestone-02-java-xom.md).
