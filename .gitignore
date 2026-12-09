@@ -1,0 +1,16 @@
+# Generated Java classes and Eclipse build output
+*.class
+bin/
+
+# Maven build output (for future test/helper projects)
+target/
+
+# Eclipse workspace state (project configuration stays in Git)
+.metadata/
+
+# macOS Finder metadata
+.DS_Store
+._*
+
+# Keep source files, ODM assets, and shared Eclipse configuration tracked.
+# In particular, do not ignore .project, .classpath, or .settings/.
