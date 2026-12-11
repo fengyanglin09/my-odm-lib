@@ -41,10 +41,11 @@ my-odm-lib/
 ├── 001learning/
 │   ├── learning-plan.md
 │   ├── milestone-01-odm-foundations.md
-│   └── milestone-02-java-xom.md
+│   ├── milestone-02-java-xom.md
+│   └── milestone-03-bom-vocabulary.md
 ├── sampleReviewXOM/           # Java data model and calculation helpers
 │   └── src/
-├── sampleReviewRules/         # Planned ODM main rule project
+├── sampleReviewRules/         # ODM main rule project
 │   ├── bom/
 │   ├── rules/
 │   └── deployment/
@@ -64,7 +65,7 @@ A Git repository tracks all these projects together. An Eclipse workspace record
 - [x] Practice staging and committing; a local `init project` commit was visible.
 - [x] Create the `001learning` folder.
 - [ ] Confirm the latest commit and files are visible on GitHub.
-- [ ] Create the companion `sampleReviewRules` project.
+- [x] Create the companion `sampleReviewRules` project.
 
 The branch shown during setup was `master`. We can keep that name, or deliberately rename it to `main` and update GitHub's default branch. These names do not change Git's behavior.
 
@@ -72,7 +73,7 @@ The branch shown during setup was `master`. We can keep that name, or deliberate
 
 **Lesson:** [Understand ODM and finish the project setup](milestone-01-odm-foundations.md). Start here for XOM, BOM, vocabulary, mapping, and the Eclipse setup walkthrough.
 
-**Progress note (2026-12-09):** the Java XOM and repository setup are present. `sampleReviewRules` was not found inside this repository during the lesson check, so creation/linking of the rule project remains unverified. Complete the Milestone 1 lesson and its setup checklist before moving to Milestone 2. BOM generation remains in Milestone 3, after the Java classes exist.
+**Progress note:** Milestone 1 technical setup was verified on 2026-12-09: `sampleReviewRules` exists as a main rule project and references `sampleReviewXOM`. BOM generation remains in Milestone 3. Use the lesson checklist to assess your understanding of the concepts.
 
 Learn how the Java XOM, business object model (BOM), vocabulary, and rules work together. Also learn the difference between a workspace, repository, project, perspective, and view. Practice Project Explorer, Git Repositories, Git Staging, Problems, and Console. Distinguish old NERDS project errors from errors in the learning application.
 
@@ -88,6 +89,8 @@ Suggested commit: `Create Sample Review rule project and link XOM`.
 
 Learn how to create a Java package and class, add fields and methods, generate getters and setters, and run a small Java program. Create a `Sample` class with the inputs and outputs needed by the initial decision service. Choose simple types and define initial values explicitly.
 
+**Progress note (2026-12-10):** Milestone 2 implementation verified: Java compilation and the demo passed, along with checks for accessors, averages, empty/null measurements, and the unchanged `NOT_REVIEWED` result before rule execution. Git commit/push is a separate checkpoint.
+
 Keep threshold decisions in ODM. Java can provide data access and a calculation helper such as the average of valid measurements. Decide how missing measurements are represented and validate them before calculating an average.
 
 **Completion check:** construct a sample, inspect its fields, and verify a two-measurement average without ODM. The XOM project has no compilation errors.
@@ -96,11 +99,13 @@ Suggested branch: `feature/sample-model`.
 
 ## Milestone 3 — Create the business object model (BOM) and vocabulary
 
+**Lesson:** [Generate the BOM and business vocabulary in Eclipse](milestone-03-bom-vocabulary.md). Import Sample, inspect its generated members and phrases, and practice a vocabulary edit.
+
 Generate a BOM entry from the Java XOM. Learn how Java classes and properties become business terms used in rule editors. Inspect and adjust verbalizations so rules read clearly.
 
-The XOM is the executable Java model. The BOM is the business-facing model that rule authors use. Think of the BOM as a vocabulary layer over the Java objects.
+The XOM is the executable Java model. The BOM is the typed business-facing model that rule authors use; its vocabulary supplies readable phrases, and mapping connects the model to Java.
 
-**Completion check:** the rule editor offers vocabulary for the sample's QC status, measurements, and review result.
+**Completion check:** the BOM editor and Vocabulary view expose the sample's QC status, measurements, count, review result, and average calculation without new build errors. Verify these phrases in a running rule in Milestone 4.
 
 ## Milestone 4 — Run the first rule locally
 
@@ -279,4 +284,4 @@ For each milestone, add a short Markdown note under `001learning` containing:
 - [Eclipse — Project Explorer](https://help.eclipse.org/latest/topic/org.eclipse.platform.doc.user/reference/ref-27.htm)
 - [Eclipse EGit — Git tasks](https://help.eclipse.org/latest/topic/org.eclipse.egit.doc/help/EGit/User_Guide/Tasks.html)
 
-**Next session:** follow [Milestone 1 — Understand ODM and finish the project setup](milestone-01-odm-foundations.md). Read the XOM/BOM example, create `sampleReviewRules`, and verify its Java XOM reference. Then continue to the [Milestone 2 Java lesson](milestone-02-java-xom.md).
+**Next session:** follow [Milestone 3 — Create the BOM and business vocabulary](milestone-03-bom-vocabulary.md). Generate the BOM from Sample, inspect the business phrases, and save a Git checkpoint before writing the first rule.

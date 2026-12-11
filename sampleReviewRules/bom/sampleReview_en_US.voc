@@ -1,0 +1,15 @@
+# Vocabulary Properties
+uuid = 8c6cd000-b0af-4383-877c-d003e68f6fb6
+
+# learning.samplereview.model.Sample
+learning.samplereview.model.Sample#concept.label = sample
+learning.samplereview.model.Sample.calculateAverage()#phrase.navigation = the average measurement of {this}
+learning.samplereview.model.Sample.id#phrase.action = set the id of {this} to {id}
+learning.samplereview.model.Sample.id#phrase.navigation = {id} of {this}
+learning.samplereview.model.Sample.measurementCount#phrase.navigation = {measurement count} of {this}
+learning.samplereview.model.Sample.measurements#phrase.action = set the measurements of {this} to {measurement}
+learning.samplereview.model.Sample.measurements#phrase.navigation = {measurement} of {this}
+learning.samplereview.model.Sample.qcPassed#phrase.action = make it {qc passed} that {this} is qc passed
+learning.samplereview.model.Sample.qcPassed#phrase.navigation = {this} is qc passed
+learning.samplereview.model.Sample.reviewResult#phrase.action = set the review result of {this} to {review result}
+learning.samplereview.model.Sample.reviewResult#phrase.navigation = {review result} of {this}

@@ -1,0 +1,18 @@
+
+#loadGetterSetterAsProperties
+property origin "xom:/sampleReviewRules//sampleReviewXOM"
+property uuid "a7702b78-3ead-49ac-9fa2-3f99828960c3"
+package learning.samplereview.model;
+
+
+class Sample
+{
+    string id;
+    readonly int measurementCount;
+    double[] measurements;
+    boolean qcPassed;
+    string reviewResult;
+    Sample();
+    double calculateAverage();
+}
+
