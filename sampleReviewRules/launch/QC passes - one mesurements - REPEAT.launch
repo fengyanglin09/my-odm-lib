@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<launchConfiguration type="com.ibm.rules.studio.decisionservice.launching.DecisionOperation">
+    <stringAttribute key="com.ibm.rules.studio.decisionservice.ui.OPERATION_PATH" value="/sampleReviewRules/deployment/reviewSample"/>
+    <mapAttribute key="ilog.rules.studio.launching.RULESET_PARAMETERS_FUNCT_SIGN">
+        <mapEntry key="sample" value="function learning.samplereview.model.Sample get_sample_value()"/>
+    </mapAttribute>
+    <mapAttribute key="ilog.rules.studio.launching.RULESET_PARAMETERS_FUNCT_VALUES">
+        <mapEntry key="sample" value="learning.samplereview.model.Sample result =&#10;    new learning.samplereview.model.Sample();&#10;&#10;result.id = &quot;COUNT-FAIL-001&quot;;&#10;result.qcPassed = true;&#10;result.measurements = new double[] {8.0};&#10;result.reviewResult = &quot;NOT_REVIEWED&quot;;&#10;&#10;return result;"/>
+    </mapAttribute>
+    <mapAttribute key="ilog.rules.studio.launching.RULESET_PARAMETERS_NAMES">
+        <mapEntry key="sample" value="sample"/>
+    </mapAttribute>
+    <mapAttribute key="ilog.rules.studio.launching.RULESET_PARAMETERS_SIMPLE_VALUES">
+        <mapEntry key="sample" value=""/>
+    </mapAttribute>
+    <mapAttribute key="ilog.rules.studio.launching.RULESET_PARAMETERS_TYPES">
+        <mapEntry key="sample" value="2"/>
+    </mapAttribute>
+    <booleanAttribute key="ilog.rules.studio.launching.STOP_AT_FIRST_STATEMENT" value="true"/>
+    <booleanAttribute key="org.eclipse.debug.core.ATTR_FORCE_SYSTEM_CONSOLE_ENCODING" value="false"/>
+    <listAttribute key="org.eclipse.debug.core.MAPPED_RESOURCE_PATHS">
+        <listEntry value="/sampleReviewRules"/>
+        <listEntry value="/sampleReviewRules"/>
+        <listEntry value="/sampleReviewRules/deployment/reviewSample.dop"/>
+    </listAttribute>
+    <listAttribute key="org.eclipse.debug.core.MAPPED_RESOURCE_TYPES">
+        <listEntry value="4"/>
+        <listEntry value="4"/>
+        <listEntry value="1"/>
+    </listAttribute>
+    <booleanAttribute key="org.eclipse.jdt.launching.ATTR_ATTR_USE_ARGFILE" value="false"/>
+    <booleanAttribute key="org.eclipse.jdt.launching.ATTR_SHOW_CODEDETAILS_IN_EXCEPTION_MESSAGES" value="true"/>
+    <booleanAttribute key="org.eclipse.jdt.launching.ATTR_USE_START_ON_FIRST_THREAD" value="true"/>
+    <stringAttribute key="org.eclipse.jdt.launching.PROJECT_ATTR" value="sampleReviewRules"/>
+</launchConfiguration>
