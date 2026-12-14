@@ -18,15 +18,15 @@ A sample has an identifier, a QC result, measurements, and a review result. The 
 
 `HOLD`
 
-### QC passes, but there are not exactly two measurements
+### QC passes, but there are fewer than two measurements
 
 `REPEAT`
 
-### QC passes, there are exactly two measurements, and their average is below 10
+### QC passes, there are at least two measurements, and their average is below 10
 
 `LOW`
 
-### QC passes, there are exactly two measurements, and their average is at least 10
+### QC passes, there are at least two measurements, and their average is at least 10
 
 `HIGH`
 
@@ -44,7 +44,9 @@ my-odm-lib/
 │   ├── milestone-02-java-xom.md
 │   ├── milestone-03-bom-vocabulary.md
 │   ├── milestone-04-first-rule-local-debug.md
-│   └── milestone-05-graphical-ruleflow.md
+│   ├── milestone-05-graphical-ruleflow.md
+│   ├── milestone-06-decision-table.md
+│   └── milestone-07-repeatable-tests.md
 ├── sampleReviewXOM/           # Java data model and calculation helpers
 │   └── src/
 ├── sampleReviewRules/         # ODM main rule project
@@ -125,13 +127,17 @@ Suggested branch: `feature/qc-rule`.
 
 **Lesson:** [Route the sample through validation](milestone-05-graphical-ruleflow.md).
 
-**Progress note (2026-12-14):** next lesson / in progress. Start with the measurement-count rule. The guide contains expected tests, not confirmed results.
+**Progress note (2026-12-14):** core functional checks completed in the hands-on session. You confirmed HOLD for failed QC, REPEAT for zero/one measurement, and printed averages for two/three measurements. The chosen requirement is now at least two measurements: the REPEAT rule uses less than 2 and the calculation transition uses at least 2. Valid samples still finish with NOT_REVIEWED until Milestone 6. Rename the transition label to “At least two measurements”; review and Git commit/push remain separate checkpoints.
 
 Extend the ruleflow to validate measurement count and calculate the average only for valid samples. Print the average to verify this path; add LOW/HIGH classification in Milestone 6. Learn start/end nodes, rule tasks, action tasks, transitions, and conditional paths. Use the graphical editor and inspect task properties.
 
-**Completion check:** QC failure ends with `HOLD`; a valid QC result with the wrong measurement count ends with `REPEAT`; only valid samples reach the calculation path that will lead to classification in Milestone 6.
+**Completion check:** QC failure ends with `HOLD`; a QC-passing sample with fewer than two measurements ends with `REPEAT`; QC-passing samples with at least two measurements reach the calculation path that will lead to classification in Milestone 6.
 
 ## Milestone 6 — Add a decision table
+
+**Lesson:** [Classify the sample with a decision table](milestone-06-decision-table.md).
+
+**Progress note (2026-12-14):** core implementation completed in Eclipse. You confirmed LOW below 10, HIGH at exactly 10, HIGH with three measurements averaging 12, REPEAT with QC passing and one measurement, and HOLD with QC failing and one measurement. The remaining regression cases and automated checking are covered by Milestone 7. Git commit/push is a separate checkpoint.
 
 Implement the `LOW` and `HIGH` classification as a decision table. Learn condition columns, action columns, operators, gaps, overlaps, and boundary values. Interpret warnings before deciding whether a table needs changing.
 
@@ -141,11 +147,15 @@ Suggested branch: `feature/classification-table`.
 
 ## Milestone 7 — Make tests repeatable
 
-Start with the smallest local test mechanism supported by the installed Rule Designer. Add a separate Java or Maven test helper only when it makes repeated checks easier. Learn breakpoints, rule execution traces, the Problems view, and how to separate Java build errors from rule validation errors.
+**Lesson:** [Make the Sample Review tests repeatable](milestone-07-repeatable-tests.md).
+
+**Progress note (2026-12-14):** plan prepared; test-project implementation and automated runs are pending. First preserve the existing run configurations, then smoke-test a local Java adapter against an exported decision-engine ruleset before building the suite.
+
+Save the working Decision Operation configurations as shared .launch files. Add a small Java test project that references the XOM, invokes the actual exported ODM ruleset, and checks expected results automatically. Use one saved Java launch to run the suite; rebuild and re-export after rule edits. Maven and JUnit are not required for this first runner. Learn breakpoints, execution traces, and the difference between Java build errors, rule validation errors, and failed assertions.
 
 Cover QC failure, zero/one/three measurements, valid low/high samples, and the threshold boundary. Test a sample evaluated twice after its inputs change so an old result cannot accidentally survive. Add missing-input cases once their behavior has been defined.
 
-**Completion check:** every defined input case has an expected result and a repeatable way to verify it.
+**Completion check:** eight independent cases and three same-object executions pass automated result assertions; a deliberately wrong expectation fails the run; validation bypass paths are inspected; a fresh export and one shared Java launch reproduce the suite.
 
 ## Milestone 8 — Evaluate a plate of samples
 
@@ -294,4 +304,4 @@ For each milestone, add a short Markdown note under `001learning` containing:
 - [Eclipse — Project Explorer](https://help.eclipse.org/latest/topic/org.eclipse.platform.doc.user/reference/ref-27.htm)
 - [Eclipse EGit — Git tasks](https://help.eclipse.org/latest/topic/org.eclipse.egit.doc/help/EGit/User_Guide/Tasks.html)
 
-**Next session:** follow [Milestone 5 — Route the sample through validation](milestone-05-graphical-ruleflow.md). Begin with Checkpoint 1: create and save the measurement-count rule, then review it before changing the diagram.
+**Next session:** follow [Milestone 7 — Make the Sample Review tests repeatable](milestone-07-repeatable-tests.md). Begin with Checkpoint 1: save one working Decision Operation configuration as a shared .launch file and confirm it still runs.

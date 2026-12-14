@@ -22,6 +22,11 @@
       <ActionTask Identifier="calculateAverage">
         <Actions Language="bal"><![CDATA[print "Average = " + the average measurement of 'the sample';]]></Actions>
       </ActionTask>
+      <RuleTask ExecutionMode="Fastpath" ExitCriteria="None" Identifier="classifySample" Ordering="Default">
+        <RuleList>
+          <Rule Uuid="152cfc0f-be84-4f3e-bd00-8b790f8e6f2e"/>
+        </RuleList>
+      </RuleTask>
       <StopTask Identifier="task_2">
         <Actions Language="bal"><![CDATA[print the review result of 'the sample';]]></Actions>
       </StopTask>
@@ -34,6 +39,7 @@
       <TaskNode Identifier="node6" Task="calculateAverage"/>
       <TaskNode Identifier="node9" Task="task_2"/>
       <TaskNode Identifier="node10" Task="task_2"/>
+      <TaskNode Identifier="node7" Task="classifySample"/>
     </NodeList>
     <TransitionList>
       <Transition Identifier="link6" Source="node2" Target="node4"/>
@@ -45,7 +51,8 @@
         <Conditions Language="bal"><![CDATA[the measurement count of 'the sample' is at least 2]]></Conditions>
       </Transition>
       <Transition Identifier="link11" Source="node3" Target="node9"/>
-      <Transition Identifier="link12" Source="node6" Target="node10"/>
+      <Transition Identifier="link9" Source="node6" Target="node7"/>
+      <Transition Identifier="link10" Source="node7" Target="node10"/>
     </TransitionList>
   </Body>
   <Resources>
@@ -55,15 +62,17 @@
       <Data Name="node2#y">269.0</Data>
       <Data Name="node3#x">193.5</Data>
       <Data Name="node2#x">-9.0</Data>
-      <Data Name="node10#y">544.0</Data>
-      <Data Name="node10#x">514.5</Data>
+      <Data Name="node10#y">513.0</Data>
+      <Data Name="node10#x">776.5</Data>
       <Data Name="node9#y">543.0</Data>
       <Data Name="node9#x">180.5</Data>
+      <Data Name="node7#y">431.0</Data>
       <Data Name="node6#y">435.0</Data>
-      <Data Name="node5#y">277.0</Data>
+      <Data Name="node7#x">777.861</Data>
+      <Data Name="node5#y">268.0</Data>
       <Data Name="node6#x">528.5</Data>
       <Data Name="node4#y">270.0</Data>
-      <Data Name="node5#x">583.0</Data>
+      <Data Name="node5#x">409.0</Data>
       <Data Name="link4#label">QC passes</Data>
       <Data Name="link8#label">Two measurements</Data>
     </ResourceSet>
