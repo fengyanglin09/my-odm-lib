@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ilog.rules.studio.model.ruleflow:RuleFlow xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:ilog.rules.studio.model.ruleflow="http://ilog.rules.studio/model/ruleflow.ecore">
+  <name>reviewSampleFlow</name>
+  <uuid>eb816b4e-b3fc-4592-929e-4b83b44b1b66</uuid>
+  <locale>en_US</locale>
+  <categories>any</categories>
+  <rfModel>
+<Ruleflow xmlns="http://schemas.ilog.com/Rules/7.0/Ruleflow">
+  <Body>
+    <TaskList>
+      <StartTask Identifier="task_0"/>
+      <RuleTask ExecutionMode="Fastpath" ExitCriteria="None" Identifier="checkQC" Ordering="Default">
+        <RuleList>
+          <Rule Uuid="7426ceca-e2a0-40ef-869b-4591833eb94b"/>
+        </RuleList>
+      </RuleTask>
+      <StopTask Identifier="task_2">
+        <Actions Language="bal"><![CDATA[print the review result of 'the sample' ; ]]></Actions>
+      </StopTask>
+    </TaskList>
+    <NodeList>
+      <TaskNode Identifier="node2" Task="task_0"/>
+      <TaskNode Identifier="node4" Task="checkQC"/>
+      <TaskNode Identifier="node5" Task="task_2"/>
+    </NodeList>
+    <TransitionList>
+      <Transition Identifier="link6" Source="node2" Target="node4"/>
+      <Transition Identifier="link7" Source="node4" Target="node5"/>
+    </TransitionList>
+  </Body>
+  <Resources>
+    <ResourceSet Locale="en_US">
+      <Data Name="node4#x">376.0</Data>
+      <Data Name="node2#y">278.0</Data>
+      <Data Name="node2#x">172.0</Data>
+      <Data Name="node5#y">277.0</Data>
+      <Data Name="node4#y">279.0</Data>
+      <Data Name="node5#x">583.0</Data>
+    </ResourceSet>
+  </Resources>
+  <Properties/>
+</Ruleflow>
+</rfModel>
+</ilog.rules.studio.model.ruleflow:RuleFlow>

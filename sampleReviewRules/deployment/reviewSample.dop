@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<com.ibm.rules.studio.model.decisionservice:Operation xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:com.ibm.rules.studio.model.decisionservice="http://com.ibm.rules.studio/model/decisionservice.ecore" xmlns:ilog.rules.studio.model.query.extractor="http://ilog.rules.studio/model/query/extractor.ecore" rulesetName="reviewSample" usingRuleflow="true" ruleflowName="reviewSampleFlow" targetRuleProjectName="sampleReviewRules">
+  <name>reviewSample</name>
+  <uuid>383027cf-ca0e-402e-95d5-fb849c3f2a28</uuid>
+  <description><![CDATA[ ]]></description>
+  <referencedVariables variableName="sample" variableSetName="reviewParameters" direction="IN_OUT">
+    <variableSet href="../rules/reviewParameters.var#91b948fe-4b63-48be-a9f8-aa7ca3d7d105"/>
+  </referencedVariables>
+  <ruleflow href="../rules/reviewSampleFlow.rfl#eb816b4e-b3fc-4592-929e-4b83b44b1b66"/>
+  <extractor xsi:type="ilog.rules.studio.model.query.extractor:QueryExtractor" name="reviewSample_extractor" validator="Default Validator"/>
+  <targetRuleProject href="../../sampleReviewRules#fb52c3b7-d3fb-4473-864d-73c09bd43cee"/>
+</com.ibm.rules.studio.model.decisionservice:Operation>
