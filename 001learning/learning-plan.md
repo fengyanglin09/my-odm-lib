@@ -37,12 +37,14 @@ QC and measurement-count checks must prevent later classification from overwriti
 ```text
 my-odm-lib/
 ├── .gitignore
-├── .project                   # Eclipse general project for the repository root
-├── 001learning/
+├── 001learning/              # Eclipse notes project
+│   ├── .project
 │   ├── learning-plan.md
 │   ├── milestone-01-odm-foundations.md
 │   ├── milestone-02-java-xom.md
-│   └── milestone-03-bom-vocabulary.md
+│   ├── milestone-03-bom-vocabulary.md
+│   ├── milestone-04-first-rule-local-debug.md
+│   └── milestone-05-graphical-ruleflow.md
 ├── sampleReviewXOM/           # Java data model and calculation helpers
 │   └── src/
 ├── sampleReviewRules/         # ODM main rule project
@@ -54,14 +56,14 @@ my-odm-lib/
 
 The rule-project folders will be created by ODM tooling as needed. The tests project is a later possibility, not a requirement for starting.
 
-A Git repository tracks all these projects together. An Eclipse workspace records which projects are open and their locations. Importing a project registers its existing files with Eclipse. It does not copy them or push them to GitHub. Project Explorer's hierarchical presentation can display nested projects beneath the repository root.
+A Git repository tracks all these projects together. An Eclipse workspace records which projects are open and their locations. Importing a project registers its existing files with Eclipse. It does not copy them or push them to GitHub. Our current Project Explorer groups `001learning`, `sampleReviewRules`, and `sampleReviewXOM` in a working set named `my-odm-lib`. This is a visual group, not another project or a new disk folder. The overlapping repository-root project registration was removed after save conflicts; the physical repository remains in place. A leftover root `.project` file on disk does not mean that project is currently imported.
 
 ## Starting checkpoint
 
 - [x] Create and clone the `my-odm-lib` GitHub repository.
 - [x] Create `sampleReviewXOM` inside the repository using JavaSE-21.
 - [x] Add a repository-level `.gitignore` for generated output and workspace metadata.
-- [x] Add the repository root as an Eclipse general project.
+- [x] Group the three learning projects in a `my-odm-lib` working set. (This replaces the original overlapping repository-root project registration.)
 - [x] Practice staging and committing; a local `init project` commit was visible.
 - [x] Create the `001learning` folder.
 - [ ] Confirm the latest commit and files are visible on GitHub.
@@ -109,6 +111,10 @@ The XOM is the executable Java model. The BOM is the typed business-facing model
 
 ## Milestone 4 — Run the first rule locally
 
+**Lesson:** [First rule, local execution, and debugging recap](milestone-04-first-rule-local-debug.md).
+
+**Progress note (2026-12-14):** completed in the hands-on session. The QC-failing sample printed `HOLD`, and you confirmed debugging worked after recreating the rule breakpoint. The recap connects the artifacts and records the troubleshooting.
+
 Create one action rule: if the sample fails QC, set its result to `HOLD`. Introduce the sample ruleset parameter, an initial ruleflow with a rule task, and a decision operation that exposes the intended input/output contract. Configure local execution or debugging using the tools available in this ODM installation.
 
 **Completion check:** a QC-failing sample returns `HOLD`, and the debugger shows the rule executing. Understand why a decision operation, a ruleflow, and an action rule are different artifacts.
@@ -117,9 +123,13 @@ Suggested branch: `feature/qc-rule`.
 
 ## Milestone 5 — Build the graphical ruleflow
 
-Extend the ruleflow to validate measurement count, calculate the average, and classify the sample. Learn start/end nodes, rule tasks, action tasks, transitions, and conditional paths. Use the graphical editor and inspect task properties.
+**Lesson:** [Route the sample through validation](milestone-05-graphical-ruleflow.md).
 
-**Completion check:** QC failure ends with `HOLD`; a valid QC result with the wrong measurement count ends with `REPEAT`; only valid samples reach classification.
+**Progress note (2026-12-14):** next lesson / in progress. Start with the measurement-count rule. The guide contains expected tests, not confirmed results.
+
+Extend the ruleflow to validate measurement count and calculate the average only for valid samples. Print the average to verify this path; add LOW/HIGH classification in Milestone 6. Learn start/end nodes, rule tasks, action tasks, transitions, and conditional paths. Use the graphical editor and inspect task properties.
+
+**Completion check:** QC failure ends with `HOLD`; a valid QC result with the wrong measurement count ends with `REPEAT`; only valid samples reach the calculation path that will lead to classification in Milestone 6.
 
 ## Milestone 6 — Add a decision table
 
@@ -284,4 +294,4 @@ For each milestone, add a short Markdown note under `001learning` containing:
 - [Eclipse — Project Explorer](https://help.eclipse.org/latest/topic/org.eclipse.platform.doc.user/reference/ref-27.htm)
 - [Eclipse EGit — Git tasks](https://help.eclipse.org/latest/topic/org.eclipse.egit.doc/help/EGit/User_Guide/Tasks.html)
 
-**Next session:** follow [Milestone 3 — Create the BOM and business vocabulary](milestone-03-bom-vocabulary.md). Generate the BOM from Sample, inspect the business phrases, and save a Git checkpoint before writing the first rule.
+**Next session:** follow [Milestone 5 — Route the sample through validation](milestone-05-graphical-ruleflow.md). Begin with Checkpoint 1: create and save the measurement-count rule, then review it before changing the diagram.

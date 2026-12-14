@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ilog.rules.studio.model.brl:ActionRule xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:ilog.rules.studio.model.brl="http://ilog.rules.studio/model/brl.ecore">
+  <name>Repeat sample when measurement count is invalid</name>
+  <uuid>43768ff4-e4d9-4977-ba3a-1c9184c8138d</uuid>
+  <locale>en_US</locale>
+  <definition><![CDATA[if
+	the measurement count of 'the sample' is less than 2
+then
+	set the review result of 'the sample' to "REPEAT";]]></definition>
+</ilog.rules.studio.model.brl:ActionRule>
