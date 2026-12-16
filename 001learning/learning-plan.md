@@ -47,7 +47,9 @@ my-odm-lib/
 │   ├── milestone-05-graphical-ruleflow.md
 │   ├── milestone-06-decision-table.md
 │   ├── milestone-07-repeatable-tests.md
-│   └── milestone-08-plate-review.md
+│   ├── milestone-08-plate-review.md
+│   ├── milestone-09-explore-cloud.md
+│   └── milestone-10-publish-learning-service.md
 ├── sampleReviewXOM/           # Java data model and calculation helpers
 │   └── src/
 ├── sampleReviewRules/         # ODM main rule project
@@ -215,18 +217,27 @@ References: [IBM decision artifacts](https://www.ibm.com/docs/en/odmoc?topic=rul
 
 ## Milestone 9 — Explore the cloud
 
+**Lesson:** [Explore the cloud read-only](milestone-09-explore-cloud.md).
+
+**Progress note (2026-12-16):** completed for the agreed orientation scope. EIMS Nursing/main flow diagrams, Development /NERDS/1.0/consultant/1.2, Java parameters, managed library and REST templates were inspected. The browser returned Unknown assay. for placeholder input. The user chose to proceed to our own service. Actual rule/table authoring and tenant compatibility/publishing checks move to Milestone 10; service credentials and external API checks to 11; Test comparison to 12. No source edits or deployment occurred.
+
 Browse existing services read-only. Use Decision Center to inspect business-rule source, and Rule Execution Server to inspect deployed versions. Record the distinction between authoring, publishing, deployment, and execution in learning notes.
 
 Verify the cloud runtime version, the compatible XOM Java target, and the account's viewing, authoring, deployment, and execution permissions. The Java version used to run Eclipse does not by itself establish what bytecode the deployment server accepts. Visible portal tiles do not establish permission to perform every action.
 
-**Completion checks:**
+**Agreed completion checks:**
 
-- [ ] Locate an accessible decision service and inspect its rules or decision tables without changing them.
-- [ ] Locate a deployed RuleApp and ruleset and identify their versions.
-- [ ] Record which Development and Test actions the account supports and any access gaps.
-- [ ] Explain where authoring source lives and where executable rules run.
+- [x] Inspect accessible source flow diagrams and distinguish them from rule/table bodies.
+- [x] Identify a deployed RuleApp/ruleset and both versions.
+- [x] Inspect the parameter contract and browser REST interface.
+- [x] Record known access and explicitly defer unresolved permissions/compatibility checks.
+- [x] Explain where authoring source lives and where executable rules run.
 
 ## Milestone 10 — Publish and author in Decision Center
+
+**Lesson:** [Publish and author our learning service](milestone-10-publish-learning-service.md).
+
+**Progress note (2026-12-16):** started; local configuration inspected. sampleReviewRules is already a decision service and references sampleReviewXOM; no references to their projects were found in its project configuration. Cloud connection, publication, and authoring remain pending. Reuse the existing project and review its cloud identity before publishing. API service credentials are deferred; Rule Designer uses its supported interactive cloud login.
 
 Publish our dedicated Sample Review decision service from Rule Designer. Use an isolated learning branch in Decision Center to create or edit an action rule and a decision table with the prepared business vocabulary. Run a test suite against explicit expected results and inspect change history.
 
@@ -312,4 +323,4 @@ For each milestone, add a short Markdown note under `001learning` containing:
 - [Eclipse — Project Explorer](https://help.eclipse.org/latest/topic/org.eclipse.platform.doc.user/reference/ref-27.htm)
 - [Eclipse EGit — Git tasks](https://help.eclipse.org/latest/topic/org.eclipse.egit.doc/help/EGit/User_Guide/Tasks.html)
 
-**Next session:** finish any chosen Milestone 8 Git/shared-launch bookkeeping, then begin Milestone 9 — Explore the cloud. Start with read-only Decision Center and Rule Execution Server discovery; verify actual permissions and runtime compatibility before the later publishing/deployment lessons. Deferred plate tests remain listed in the Milestone 8 notes.
+**Next session:** continue [Milestone 10](milestone-10-publish-learning-service.md), first opening File → Configure IBM ODM on Cloud or CP4BAaaS connection in Eclipse to inspect the available login/connection setup.
