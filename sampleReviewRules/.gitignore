@@ -1,2 +1,7 @@
+# Generated decision-engine output and deployment reports
 /output/
 /reports/
+
+# Packaged Java XOM; rebuild from sampleReviewXOM source before cloud use
+/resources/xom-libraries/*.zip
+/resources/xom-libraries/*.jar

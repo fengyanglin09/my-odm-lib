@@ -1,1 +1,8 @@
+# Compiled Java model and build output
 /bin/
+/target/
+/output/
+
+# Packaged model exports
+/dist/*.jar
+/dist/*.zip

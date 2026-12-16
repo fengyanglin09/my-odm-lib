@@ -1,2 +1,7 @@
-# Generated ruleset archive; recreate by exporting from Rule Designer.
+# Java build output
+/bin/
+/target/
+/output/
+
+# Local RuleApp/ruleset exports; regenerate before executing tests
 /runtime/

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?><teamservers>
+<teamserver>
+<target dataSource="" login="lin.pengpeng@mayo.edu" url="https://cv-eims-mdf-odm.bpm.ibmcloud.com/odm/dev/decisioncenter"/>
+<entry baseType="B2XMapping" checksum="618273957" projectName="sampleReviewRules" qualifiedName="sampleReview" sourceCS="EBF7A7C3D2CBBB296324728E7FD278F9" targetCS="618273957" type="B2XMapping" uuid="86625ca8-54c2-485e-98bc-326c8fc12a25"/>
+<entry baseType="BRLRule" checksum="2936611420" projectName="sampleReviewRules" qualifiedName="validation.Hold sample when QC fails" sourceCS="C2CBA8CAA5D4155EAE630AC4E4780DA3" targetCS="2936611420" type="BRLRule" uuid="7426ceca-e2a0-40ef-869b-4591833eb94b"/>
+<entry baseType="BRLRule" checksum="1888980781" projectName="sampleReviewRules" qualifiedName="validation.Repeat sample when measurement count is invalid" sourceCS="470F123BC1B557B88D44B553E4C31826" targetCS="1888980781" type="BRLRule" uuid="43768ff4-e4d9-4977-ba3a-1c9184c8138d"/>
+<entry baseType="BusinessObjectModel" checksum="618273957" projectName="sampleReviewRules" qualifiedName="sampleReview" sourceCS="BED8660BA63F7E214C1B4D4B435946A4" targetCS="618273957" type="BusinessObjectModel" uuid="a7702b78-3ead-49ac-9fa2-3f99828960c3"/>
+<entry baseType="DecisionOperation" checksum="849430379" projectName="sampleReviewRules" qualifiedName="reviewPlate" sourceCS="F67E71C86A0CD6BA50C8A2C98BD310D8" targetCS="849430379" type="DecisionOperation" uuid="497253a2-6640-4b95-a888-1122db38fe00"/>
+<entry baseType="DecisionOperation" checksum="3616635391" projectName="sampleReviewRules" qualifiedName="reviewSample" sourceCS="79573F5E64DA349F202E1879641E007C" targetCS="3616635391" type="DecisionOperation" uuid="383027cf-ca0e-402e-95d5-fb849c3f2a28"/>
+<entry baseType="DecisionTable" checksum="3399645021" projectName="sampleReviewRules" qualifiedName="classification.Classify sample by average" sourceCS="0CD4B586D66A932F9853E6EDC5A09CDD" targetCS="3399645021" type="DecisionTable" uuid="152cfc0f-be84-4f3e-bd00-8b790f8e6f2e"/>
+<entry baseType="DeploymentConfiguration" checksum="962843583" projectName="sampleReviewRules" qualifiedName="localReview" sourceCS="3307FF82F7DD1E424BBFE371CE3085C2" targetCS="962843583" type="DeploymentConfiguration" uuid="db08c7c8-1fd6-4f26-8dab-7d15b3a50297"/>
+<entry baseType="Resource" checksum="2095611948" projectName="sampleReviewRules" qualifiedName="xom-libraries/sampleReviewXOM.zip" sourceCS="6CA374A368DAAF91339F9ACA884CB8AE" targetCS="2095611948" type="Resource" uuid="xom-libraries/sampleReviewXOM.zip"/>
+<entry baseType="Ruleflow" checksum="2473290562" projectName="sampleReviewRules" qualifiedName="reviewPlateFlow" sourceCS="CB1519DD2E420DF05821E8ACD6A42140" targetCS="2473290562" type="Ruleflow" uuid="32fac2bb-ebb3-44a7-b36a-c5105b532de9"/>
+<entry baseType="Ruleflow" checksum="3540402315" projectName="sampleReviewRules" qualifiedName="reviewSampleFlow" sourceCS="8DC95E6F2B2460461DA4AFDFA556526A" targetCS="3540402315" type="Ruleflow" uuid="eb816b4e-b3fc-4592-929e-4b83b44b1b66"/>
+<entry baseType="RulePackageInfo" checksum="410064520" projectName="sampleReviewRules" qualifiedName="classification" sourceCS="639767BF0DBAD9371090DB6D5759FAED" targetCS="410064520" type="RulePackageInfo" uuid="d63c0821-b6dc-414d-b78a-82d7e5984695"/>
+<entry baseType="RulePackageInfo" checksum="4191617738" projectName="sampleReviewRules" qualifiedName="validation" sourceCS="939998623791FDB67CB3BE1C720580A9" targetCS="4191617738" type="RulePackageInfo" uuid="9565dcc3-9105-4275-bf65-6fd5a98e95e6"/>
+<entry baseType="RuleProjectInfo" checksum="2061613354" projectName="sampleReviewRules" qualifiedName="sampleReviewRules" sourceCS="B007D9DA8D687E060807E90045454411" targetCS="2061613354" type="RuleProjectInfo" uuid="fb52c3b7-d3fb-4473-864d-73c09bd43cee"/>
+<entry baseType="VariableSet" checksum="681238407" projectName="sampleReviewRules" qualifiedName="plateReviewParameters" sourceCS="B1A9799DF123C734D475BFE81E316841" targetCS="681238407" type="VariableSet" uuid="2e2b7f4f-9699-4ecd-aefd-5bdf530ff3b5"/>
+<entry baseType="VariableSet" checksum="984432496" projectName="sampleReviewRules" qualifiedName="reviewParameters" sourceCS="BE2391F3CDFC08E1E0450D1B1904BD83" targetCS="984432496" type="VariableSet" uuid="91b948fe-4b63-48be-a9f8-aa7ca3d7d105"/>
+<entry baseType="Vocabulary" checksum="618273957" projectName="sampleReviewRules" qualifiedName="sampleReview_en_US" sourceCS="EF2868C479C8D22F12EF86774B2293B7" targetCS="618273957" type="Vocabulary" uuid="8c6cd000-b0af-4383-877c-d003e68f6fb6"/>
+</teamserver>
+</teamservers>
