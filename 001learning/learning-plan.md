@@ -165,11 +165,11 @@ Cover QC failure, zero/one/three measurements, valid low/high samples, and the t
 
 **Lesson:** [Evaluate a plate using the sample review subflow](milestone-08-plate-review.md).
 
-**Progress note (2026-12-14):** plan prepared; implementation has not started. Begin with the 11-test baseline and the Plate input contract, then build one Eclipse checkpoint at a time.
+**Progress note (2026-12-16):** core implementation completed. Plate model/BOM, the outer loop and reused sample subflow, both operation exports, and OdmPlateReviewer/PlateReviewDemo are working. Model checks, HOLD → LOW debugging, empty-plate execution, and the Java demo passed the recorded checks. The local export fix initializes the internal plate variable with `new learning.samplereview.model.Plate()` instead of null. Broader automated plate regression, a final rerun of the single-sample suite, and the NERDS comparison remain deferred/not yet recorded. Implementation committed as 0baf699 during the review, including generated reports identified for later tracking cleanup. This completion-note update remains uncommitted; shared plate launches remain a follow-up and push status was not checked. See the lesson for exact evidence and limits.
 
 Add a `Plate` model containing samples. Build an outer loop that calls reviewSampleFlow as a subflow, preserving the existing single-sample operation. Verify empty input, continuation after HOLD/REPEAT, iteration state, and operation-specific exports. Compare with the existing NERDS plate/specimen flow when its source is available.
 
-**Completion check:** a plate with mixed samples gets the correct independent result for every sample, including an empty-plate case. No result or iterator state leaks between executions.
+**Agreed completion scope:** the two-sample HOLD → LOW plate and empty plate work, and the exported plate operation returns the expected results through Java. The original broader goal of proving no result or iterator state leaks across repeated/reused plates remains deferred automated coverage.
 
 ## Cloud tools and the rule lifecycle
 
@@ -312,4 +312,4 @@ For each milestone, add a short Markdown note under `001learning` containing:
 - [Eclipse — Project Explorer](https://help.eclipse.org/latest/topic/org.eclipse.platform.doc.user/reference/ref-27.htm)
 - [Eclipse EGit — Git tasks](https://help.eclipse.org/latest/topic/org.eclipse.egit.doc/help/EGit/User_Guide/Tasks.html)
 
-**Next session:** follow [Milestone 8 — Evaluate a plate of samples](milestone-08-plate-review.md). Begin with Checkpoint 1: rerun the 11-test baseline and confirm the Plate input contract before creating the Java model.
+**Next session:** finish any chosen Milestone 8 Git/shared-launch bookkeeping, then begin Milestone 9 — Explore the cloud. Start with read-only Decision Center and Rule Execution Server discovery; verify actual permissions and runtime compatibility before the later publishing/deployment lessons. Deferred plate tests remain listed in the Milestone 8 notes.
