@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<com.ibm.rules.studio.model.decisionservice:Operation xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:com.ibm.rules.studio.model.decisionservice="http://com.ibm.rules.studio/model/decisionservice.ecore" xmlns:ilog.rules.studio.model.query.extractor="http://ilog.rules.studio/model/query/extractor.ecore" rulesetName="reviewPlate" usingRuleflow="true" ruleflowName="reviewPlateFlow" targetRuleProjectName="sampleReviewRules">
+  <name>reviewPlate</name>
+  <uuid>497253a2-6640-4b95-a888-1122db38fe00</uuid>
+  <referencedVariables variableName="plate" variableSetName="plateReviewParameters" direction="IN_OUT">
+    <variableSet href="../rules/plateReviewParameters.var#2e2b7f4f-9699-4ecd-aefd-5bdf530ff3b5"/>
+  </referencedVariables>
+  <ruleflow href="../rules/reviewPlateFlow.rfl#32fac2bb-ebb3-44a7-b36a-c5105b532de9"/>
+  <extractor xsi:type="ilog.rules.studio.model.query.extractor:QueryExtractor" name="reviewPlate_extractor" validator="Default Validator"/>
+  <targetRuleProject href="../../sampleReviewRules#fb52c3b7-d3fb-4473-864d-73c09bd43cee"/>
+</com.ibm.rules.studio.model.decisionservice:Operation>

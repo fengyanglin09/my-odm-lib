@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ilog.rules.studio.model.ruleflow:RuleFlow xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:ilog.rules.studio.model.ruleflow="http://ilog.rules.studio/model/ruleflow.ecore">
+  <name>reviewPlateFlow</name>
+  <uuid>32fac2bb-ebb3-44a7-b36a-c5105b532de9</uuid>
+  <locale>en_US</locale>
+  <categories>any</categories>
+  <rfModel>
+<Ruleflow xmlns="http://schemas.ilog.com/Rules/7.0/Ruleflow">
+  <Body>
+    <TaskList>
+      <StartTask Identifier="task_0"/>
+      <ActionTask Identifier="validatePlate">
+        <Actions Language="irl"><![CDATA[if (plate == null) {
+    throw new java.lang.IllegalArgumentException(
+        "Plate must not be null.");
+}
+plate.validateStructure();]]></Actions>
+      </ActionTask>
+      <ActionTask Identifier="initializeReview">
+        <Actions Language="irl"><![CDATA[sampleIndex = 0;
+sample = null;]]></Actions>
+      </ActionTask>
+      <ActionTask Identifier="selectSample">
+        <Actions Language="irl"><![CDATA[sample = plate.getSampleAt(sampleIndex);]]></Actions>
+      </ActionTask>
+      <SubflowTask Identifier="reviewOneSample" Uuid="eb816b4e-b3fc-4592-929e-4b83b44b1b66"/>
+      <ActionTask Identifier="advanceSampleIndex">
+        <Actions Language="irl"><![CDATA[sampleIndex = sampleIndex + 1;]]></Actions>
+      </ActionTask>
+      <StopTask Identifier="task_4">
+        <Actions/>
+      </StopTask>
+    </TaskList>
+    <NodeList>
+      <TaskNode Identifier="node2" Task="task_0"/>
+      <TaskNode Identifier="node3" Task="validatePlate"/>
+      <TaskNode Identifier="node5" Task="initializeReview"/>
+      <BranchNode Identifier="node7"/>
+      <TaskNode Identifier="node8" Task="selectSample"/>
+      <TaskNode Identifier="node9" Task="task_4"/>
+      <TaskNode Identifier="node16" Task="reviewOneSample"/>
+      <TaskNode Identifier="node17" Task="advanceSampleIndex"/>
+    </NodeList>
+    <TransitionList>
+      <Transition Identifier="link4" Source="node2" Target="node3"/>
+      <Transition Identifier="link6" Source="node3" Target="node5"/>
+      <Transition Identifier="link10" Source="node7" Target="node8">
+        <Conditions Language="irl"><![CDATA[sampleIndex < plate.sampleCount]]></Conditions>
+      </Transition>
+      <Transition Identifier="link12" Source="node5" Target="node7"/>
+      <Transition Identifier="link13" Source="node7" Target="node9"/>
+      <Transition Identifier="link18" Source="node16" Target="node17"/>
+      <Transition Identifier="link20" Source="node17" Target="node7"/>
+      <Transition Identifier="link21" Source="node8" Target="node16"/>
+    </TransitionList>
+  </Body>
+  <Resources>
+    <ResourceSet Locale="en_US">
+      <Data Name="node3#y">106.0</Data>
+      <Data Name="node2#y">105.0</Data>
+      <Data Name="node3#x">230.0</Data>
+      <Data Name="node17#y">573.25</Data>
+      <Data Name="node2#x">51.0</Data>
+      <Data Name="node16#y">471.25</Data>
+      <Data Name="node17#x">388.193</Data>
+      <Data Name="node16#x">403.193</Data>
+      <Data Name="node16#label">reviewOneSample</Data>
+      <Data Name="node9#y">349.5</Data>
+      <Data Name="node8#y">352.5</Data>
+      <Data Name="node9#x">574.386</Data>
+      <Data Name="node7#y">239.0</Data>
+      <Data Name="node8#x">409.386</Data>
+      <Data Name="node7#x">400.0</Data>
+      <Data Name="node5#y">108.0</Data>
+      <Data Name="node5#x">493.0</Data>
+      <Data Name="link10#label">hasMoreSamples</Data>
+      <Data Name="node7#label">hasMoreSamples</Data>
+    </ResourceSet>
+  </Resources>
+  <Properties/>
+</Ruleflow>
+</rfModel>
+</ilog.rules.studio.model.ruleflow:RuleFlow>

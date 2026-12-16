@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ilog.rules.studio.model.base:VariableSet xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:ilog.rules.studio.model.base="http://ilog.rules.studio/model/base.ecore">
+  <name>plateReviewParameters</name>
+  <uuid>2e2b7f4f-9699-4ecd-aefd-5bdf530ff3b5</uuid>
+  <variables name="plate" type="learning.samplereview.model.Plate" initialValue="new learning.samplereview.model.Plate()" verbalization="the plate"/>
+  <variables name="sampleIndex" type="int" initialValue="0" verbalization="the sample index"/>
+</ilog.rules.studio.model.base:VariableSet>

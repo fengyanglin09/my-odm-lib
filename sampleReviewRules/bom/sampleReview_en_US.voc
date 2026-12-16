@@ -1,6 +1,16 @@
 # Vocabulary Properties
 uuid = 8c6cd000-b0af-4383-877c-d003e68f6fb6
 
+# learning.samplereview.model.Plate
+learning.samplereview.model.Plate#concept.label = plate
+learning.samplereview.model.Plate.getSampleAt(int)#phrase.navigation = {this}.getSampleAt({0})
+learning.samplereview.model.Plate.id#phrase.action = set the id of {this} to {id}
+learning.samplereview.model.Plate.id#phrase.navigation = {id} of {this}
+learning.samplereview.model.Plate.sampleCount#phrase.navigation = {sample count} of {this}
+learning.samplereview.model.Plate.samples#phrase.action = set the samples of {this} to {sample}
+learning.samplereview.model.Plate.samples#phrase.navigation = {sample} of {this}
+learning.samplereview.model.Plate.validateStructure()#phrase.action = validateStructure {this}
+
 # learning.samplereview.model.Sample
 learning.samplereview.model.Sample#concept.label = sample
 learning.samplereview.model.Sample.calculateAverage()#phrase.navigation = the average measurement of {this}

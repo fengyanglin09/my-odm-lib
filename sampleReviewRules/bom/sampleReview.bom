@@ -5,6 +5,16 @@ property uuid "a7702b78-3ead-49ac-9fa2-3f99828960c3"
 package learning.samplereview.model;
 
 
+class Plate
+{
+    string id;
+    readonly int sampleCount;
+    java.util.List samples domain 0,* class learning.samplereview.model.Sample;
+    Plate();
+    learning.samplereview.model.Sample getSampleAt(int arg);
+    void validateStructure();
+}
+
 class Sample
 {
     string id;

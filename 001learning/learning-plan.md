@@ -6,7 +6,7 @@ Learning application: **Sample Review**
 
 ## Goal and approach
 
-Build a small decision service from scratch while learning Eclipse, Java models, IBM ODM rules, and Git. Follow the broad structure of NERDS_ODM with a Java XOM project, an ODM rule project, and later a test helper. This is a teaching application with fictional thresholds, not a clinical decision system.
+Build a small decision service from scratch while learning Eclipse, Java models, IBM ODM rules, and Git. Follow the broad structure of NERDS_ODM with a Java XOM project, an ODM rule project, and a Java regression-test helper. This is a teaching application with fictional thresholds, not a clinical decision system.
 
 Work through one small milestone at a time. For each milestone, explain the purpose, perform the steps in Eclipse, inspect the result, test the behavior, and commit the change. Keep notes about surprises and errors so that the repository records both the application and the learning process.
 
@@ -46,19 +46,23 @@ my-odm-lib/
 │   ├── milestone-04-first-rule-local-debug.md
 │   ├── milestone-05-graphical-ruleflow.md
 │   ├── milestone-06-decision-table.md
-│   └── milestone-07-repeatable-tests.md
+│   ├── milestone-07-repeatable-tests.md
+│   └── milestone-08-plate-review.md
 ├── sampleReviewXOM/           # Java data model and calculation helpers
 │   └── src/
 ├── sampleReviewRules/         # ODM main rule project
 │   ├── bom/
 │   ├── rules/
 │   └── deployment/
-└── sampleReviewTests/         # Optional later test/helper project
+└── sampleReviewTests/         # Java adapter and regression tests
+    ├── src/
+    ├── launch/
+    └── runtime/              # Local generated archives; ignored by Git
 ```
 
-The rule-project folders will be created by ODM tooling as needed. The tests project is a later possibility, not a requirement for starting.
+The rule-project folders will be created by ODM tooling as needed. The tests project was added in Milestone 7. Its generated runtime archives must be recreated after cloning.
 
-A Git repository tracks all these projects together. An Eclipse workspace records which projects are open and their locations. Importing a project registers its existing files with Eclipse. It does not copy them or push them to GitHub. Our current Project Explorer groups `001learning`, `sampleReviewRules`, and `sampleReviewXOM` in a working set named `my-odm-lib`. This is a visual group, not another project or a new disk folder. The overlapping repository-root project registration was removed after save conflicts; the physical repository remains in place. A leftover root `.project` file on disk does not mean that project is currently imported.
+A Git repository tracks all these projects together. An Eclipse workspace records which projects are open and their locations. Importing a project registers its existing files with Eclipse. It does not copy them or push them to GitHub. Our current Project Explorer groups `001learning`, `sampleReviewRules`, `sampleReviewXOM`, and `sampleReviewTests` in a working set named `my-odm-lib`. This is a visual group, not another project or a new disk folder. The overlapping repository-root project registration was removed after save conflicts; the physical repository remains in place. A leftover root `.project` file on disk does not mean that project is currently imported.
 
 ## Starting checkpoint
 
@@ -149,7 +153,7 @@ Suggested branch: `feature/classification-table`.
 
 **Lesson:** [Make the Sample Review tests repeatable](milestone-07-repeatable-tests.md).
 
-**Progress note (2026-12-14):** plan prepared; test-project implementation and automated runs are pending. First preserve the existing run configurations, then smoke-test a local Java adapter against an exported decision-engine ruleset before building the suite.
+**Progress note (2026-12-14):** completed. The real ODM regression suite reports 11 executions, 11 passed, 0 failed, including same-object reuse. A deliberately wrong expectation failed and passed again after restoration. Task breakpoints confirmed HOLD/REPEAT bypass classification and average calculation. Shared launches reproduce the runs. Closing bookkeeping untracks the generated runtime archive while retaining the local copy; commit/push of the notes and index cleanup is a separate step.
 
 Save the working Decision Operation configurations as shared .launch files. Add a small Java test project that references the XOM, invokes the actual exported ODM ruleset, and checks expected results automatically. Use one saved Java launch to run the suite; rebuild and re-export after rule edits. Maven and JUnit are not required for this first runner. Learn breakpoints, execution traces, and the difference between Java build errors, rule validation errors, and failed assertions.
 
@@ -159,7 +163,11 @@ Cover QC failure, zero/one/three measurements, valid low/high samples, and the t
 
 ## Milestone 8 — Evaluate a plate of samples
 
-Add a `Plate` model containing samples. Introduce a subflow or another suitable batch-processing pattern and explain iteration state. Compare the small flow with the existing NERDS plate/specimen flow.
+**Lesson:** [Evaluate a plate using the sample review subflow](milestone-08-plate-review.md).
+
+**Progress note (2026-12-14):** plan prepared; implementation has not started. Begin with the 11-test baseline and the Plate input contract, then build one Eclipse checkpoint at a time.
+
+Add a `Plate` model containing samples. Build an outer loop that calls reviewSampleFlow as a subflow, preserving the existing single-sample operation. Verify empty input, continuation after HOLD/REPEAT, iteration state, and operation-specific exports. Compare with the existing NERDS plate/specimen flow when its source is available.
 
 **Completion check:** a plate with mixed samples gets the correct independent result for every sample, including an empty-plate case. No result or iterator state leaks between executions.
 
@@ -272,7 +280,7 @@ Use our dedicated learning service for all changes. Existing shared services rem
 7. Open a GitHub pull request, review it, and merge when ready.
 8. Check out the base branch in Eclipse and pull the merged result.
 
-Branch operations apply to the entire repository, including both learning projects. Commit saves a local checkpoint. Push uploads existing commits. Commit and Push performs both operations. Push HEAD pushes from the currently checked-out position; pushing an already-uploaded commit does not duplicate it.
+Branch operations apply to the entire repository, including all learning projects. Commit saves a local checkpoint. Push uploads existing commits. Commit and Push performs both operations. Push HEAD pushes from the currently checked-out position; pushing an already-uploaded commit does not duplicate it.
 
 Keep Java source, ODM source assets, learning notes, and shared Eclipse project configuration in Git. Ignore generated classes and build output. Do not delete a cloned folder while Eclipse projects still reference files in it.
 
@@ -304,4 +312,4 @@ For each milestone, add a short Markdown note under `001learning` containing:
 - [Eclipse — Project Explorer](https://help.eclipse.org/latest/topic/org.eclipse.platform.doc.user/reference/ref-27.htm)
 - [Eclipse EGit — Git tasks](https://help.eclipse.org/latest/topic/org.eclipse.egit.doc/help/EGit/User_Guide/Tasks.html)
 
-**Next session:** follow [Milestone 7 — Make the Sample Review tests repeatable](milestone-07-repeatable-tests.md). Begin with Checkpoint 1: save one working Decision Operation configuration as a shared .launch file and confirm it still runs.
+**Next session:** follow [Milestone 8 — Evaluate a plate of samples](milestone-08-plate-review.md). Begin with Checkpoint 1: rerun the 11-test baseline and confirm the Plate input contract before creating the Java model.
