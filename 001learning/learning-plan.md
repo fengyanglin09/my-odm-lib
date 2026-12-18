@@ -49,7 +49,11 @@ my-odm-lib/
 │   ├── milestone-07-repeatable-tests.md
 │   ├── milestone-08-plate-review.md
 │   ├── milestone-09-explore-cloud.md
-│   └── milestone-10-publish-learning-service.md
+│   ├── milestone-10-publish-learning-service.md
+│   ├── milestone-11-author-test-sync.md
+│   ├── milestone-12-deploy-development-api.md
+│   ├── odm-cloud-connect-publish-sync.md
+│   └── odm-development-deploy-rest-keyrunner.md
 ├── sampleReviewXOM/           # Java data model and calculation helpers
 │   └── src/
 ├── sampleReviewRules/         # ODM main rule project
@@ -219,7 +223,7 @@ References: [IBM decision artifacts](https://www.ibm.com/docs/en/odmoc?topic=rul
 
 **Lesson:** [Explore the cloud read-only](milestone-09-explore-cloud.md).
 
-**Progress note (2026-12-16):** completed for the agreed orientation scope. EIMS Nursing/main flow diagrams, Development /NERDS/1.0/consultant/1.2, Java parameters, managed library and REST templates were inspected. The browser returned Unknown assay. for placeholder input. The user chose to proceed to our own service. Actual rule/table authoring and tenant compatibility/publishing checks move to Milestone 10; service credentials and external API checks to 11; Test comparison to 12. No source edits or deployment occurred.
+**Progress note (2026-12-16):** completed for the agreed orientation scope. EIMS Nursing/main flow diagrams, Development /NERDS/1.0/consultant/1.2, Java parameters, managed library and REST templates were inspected. The browser returned Unknown assay. for placeholder input. The user chose to proceed to our own service. Actual rule/table authoring and tenant compatibility/publishing checks move to Milestone 10; service credentials and external API checks to Milestone 12; Test comparison to Milestone 13 (renumbered when the authoring lesson became Milestone 11). No source edits or deployment occurred.
 
 Browse existing services read-only. Use Decision Center to inspect business-rule source, and Rule Execution Server to inspect deployed versions. Record the distinction between authoring, publishing, deployment, and execution in learning notes.
 
@@ -233,48 +237,51 @@ Verify the cloud runtime version, the compatible XOM Java target, and the accoun
 - [x] Record known access and explicitly defer unresolved permissions/compatibility checks.
 - [x] Explain where authoring source lives and where executable rules run.
 
-## Milestone 10 — Publish and author in Decision Center
+## Milestone 10 — Set up cloud Eclipse and publish the learning service
 
-**Lesson:** [Publish and author our learning service](milestone-10-publish-learning-service.md).
+**Lesson:** [Publish our learning service](milestone-10-publish-learning-service.md). **Reference:** [Connect, publish, and synchronize](odm-cloud-connect-publish-sync.md).
 
-**Progress note (2026-12-16):** started; local configuration inspected. sampleReviewRules is already a decision service and references sampleReviewXOM; no references to their projects were found in its project configuration. Cloud connection, publication, and authoring remain pending. Reuse the existing project and review its cloud identity before publishing. API service credentials are deferred; Rule Designer uses its supported interactive cloud login.
+**Progress note (2026-12-16):** completed for the agreed setup and initial-publication scope. Cloud Rule Designer 9.5.0.1-IF020 is configured, the repository was migrated into the cloud workspace, and local checks passed (11 sample executions, four plate-model checks, and the HOLD/LOW plate demo). The 17:18 screenshot confirms sampleReviewRules in Development Decision Center Library. Detailed published-artifact inspection and cloud execution remain pending.
 
-Publish our dedicated Sample Review decision service from Rule Designer. Use an isolated learning branch in Decision Center to create or edit an action rule and a decision table with the prepared business vocabulary. Run a test suite against explicit expected results and inspect change history.
+The original authoring/testing/synchronization work has moved to the focused Milestone 11 below. Git commit/push is a separate checkpoint.
 
-Synchronize the selected changes back to Eclipse, review them, and commit them in Git. Decision Center branches and Git branches are separate histories; publishing or synchronizing does not automatically create a Git commit or push. Editing rule source also does not automatically replace an already deployed ruleset.
+## Milestone 11 — Author, test, and synchronize in Decision Center
 
-**Completion checks:**
+**Lesson:** [Author, test, and synchronize](milestone-11-author-test-sync.md).
 
-- [ ] Find Sample Review in the Decision Center Library.
-- [ ] Author a rule change and inspect its history.
-- [ ] Run a passing test suite, including the threshold boundary.
-- [ ] Synchronize the change back to Eclipse and review its Git diff.
+**Progress note (2026-12-17):** complete for the agreed learning scope. Cloud baseline: 9/9 passed. After the threshold-12 edit, old expectations produced exactly 7 passes and 2 failures; the user reported 9/9 with updated expectations. Eclipse was connected to learning-threshold-12 and the local table now contains both threshold-12 conditions. Both synchronization directions are documented in the reference guide.
 
-## Milestone 11 — Deploy and call the Development API
+**Scope adjustment:** the repeated local export, regression-expectation changes, and local sample/plate test rerun were explicitly skipped at the user’s request. No fresh local runtime pass is claimed. Tested-snapshot creation and some detailed inspection evidence remain unconfirmed; these limits are recorded in the lesson. Git commit/push is separate.
+
+## Milestone 12 — Deploy and call the Development API
+
+**Lesson:** [Deploy and call the Development API](milestone-12-deploy-development-api.md). **Reference:** [Deployment, browser REST testing, and KeyRunner](odm-development-deploy-rest-keyrunner.md).
+
+**Progress note (2026-12-18):** paused after successful deployment of `sampleReviewLearning/1.0/reviewSample/1.0` to Development. The user confirmed average 11 → LOW in the browser and that the KeyRunner API request worked. The reference records deployment, both testing workflows, the calculated-field request fix, and Eclipse troubleshooting. Remaining boundary/validation API cases are pending; Milestone 12 is not marked complete.
 
 Create a deployment configuration for the dedicated learning service, including its decision operation, explicit versions, Development target, and required XOM. Deploy it and inspect the resulting RuleApp and ruleset in Rule Execution Server.
 
-Open the ruleset's HTDS description/testing options and inspect the generated input/output contract. Execute a known JSON request in the console, then repeat it with curl using the actual endpoint and supported service authentication. Explain the difference between an execution API and APIs for managing or deploying rules.
+Open the ruleset's HTDS description/testing options and inspect the generated input/output contract. Execute a known JSON request in the console, then repeat it with KeyRunner using the execution endpoint and supported service authentication. Curl remains an optional alternative in the lesson. Explain the difference between an execution API and APIs for managing or deploying rules.
 
 Save example payloads, expected responses, and commands with credential placeholders under the learning notes. Use synthetic inputs and keep credentials outside Git. Record the deployed versions so results can be reproduced.
 
 **Completion checks:**
 
-- [ ] Identify the exact Development execution endpoint and versions.
-- [ ] Run the same input through the console and curl and compare decisions.
-- [ ] Verify QC failure, wrong measurement count, and averages below, equal to, and above 10 against local expectations.
+- [x] Identify deployed versions and document the execution URL format; actual KeyRunner URL variant was not captured.
+- [x] Average-11 input succeeded through the browser and KeyRunner per user confirmation; curl was not run and raw KeyRunner response was not captured.
+- [ ] Verify QC failure, wrong measurement count, and averages below, equal to, and above the selected source version’s threshold against the agreed threshold-12 specification and cloud-test expectations. Fresh local runtime verification was skipped in Milestone 11.
 - [ ] Explain which parts of the request are business inputs and which concern authentication or execution metadata.
 
-## Milestone 12 — Validate in Test
+## Milestone 13 — Validate in Test
 
-Deploy the same validated decision-service version and required XOM to the Test environment through the appropriate deployment configuration. Confirm the destination and installed versions. Run the same synthetic cases against the Test endpoint and compare their decision outputs with Development and local execution.
+Deploy the same validated decision-service version and required XOM to the Test environment through the appropriate deployment configuration. Confirm the destination and installed versions. Run the same synthetic cases against the Test endpoint and compare their decision outputs with Development and the agreed expected results. Compare with local execution only if fresh local archives and tests are produced; Milestone 11 local verification was skipped.
 
 Next, make a controlled threshold change in the learning authoring branch. Demonstrate that saving source changes alone leaves the previously deployed version's behavior unchanged. Test the new rule, deploy an explicitly identified new version to Development and then Test, and call that version to observe the intended change. Use boundary cases that distinguish the old and new thresholds.
 
 **Completion checks:**
 
 - [ ] Confirm the baseline service version is deployed in Test.
-- [ ] Match baseline outputs across local, Development, and Test runs.
+- [ ] Match baseline outputs across Development and Test against the agreed expected results; record local verification as skipped unless later performed.
 - [ ] Demonstrate that an undeployed source change does not change the deployed baseline's results.
 - [ ] Trace the changed result to its source revision, tests, deployment, and executed version.
 
@@ -323,4 +330,4 @@ For each milestone, add a short Markdown note under `001learning` containing:
 - [Eclipse — Project Explorer](https://help.eclipse.org/latest/topic/org.eclipse.platform.doc.user/reference/ref-27.htm)
 - [Eclipse EGit — Git tasks](https://help.eclipse.org/latest/topic/org.eclipse.egit.doc/help/EGit/User_Guide/Tasks.html)
 
-**Next session:** continue [Milestone 10](milestone-10-publish-learning-service.md), first opening File → Configure IBM ODM on Cloud or CP4BAaaS connection in Eclipse to inspect the available login/connection setup.
+**Next session:** resume [Milestone 12](milestone-12-deploy-development-api.md) with the exact-threshold REST case `[10, 14]` → HIGH and remaining validation cases. Deployment and the average-11 browser/KeyRunner checks are recorded in the [reference guide](odm-development-deploy-rest-keyrunner.md).

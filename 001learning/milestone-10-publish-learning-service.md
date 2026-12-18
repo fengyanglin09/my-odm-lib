@@ -1,6 +1,8 @@
-# Milestone 10 — Publish and author our learning service
+# Milestone 10 — Set up cloud Eclipse and publish our learning service
 
-Status (2026-12-16): started. Local project configuration inspected; nothing published or deployed.
+Status (2026-12-16): completed for the agreed cloud setup and initial-publication scope. The 17:18 screenshot confirms sampleReviewRules in Development Decision Center Library. Cloud Eclipse 9.5.0.1-IF020 and the migrated projects passed the recorded local checks: 11 sample executions, four plate-model checks, and the HOLD/LOW plate demo. No runtime deployment was performed.
+
+**Scope update:** the user chose initial publication as this milestone boundary. Detailed artifact inspection, browser authoring, cloud testing, and synchronization back to Eclipse are now [Milestone 11](milestone-11-author-test-sync.md). The original planning/checkpoint notes below are retained as history; their pending installation/publication statements describe the earlier session, not the current state. See the [connection and synchronization guide](odm-cloud-connect-publish-sync.md) for the working procedure.
 
 [Learning plan](learning-plan.md) · [Previous: cloud exploration](milestone-09-explore-cloud.md)
 
@@ -86,4 +88,4 @@ Synchronize the selected learning branch back to Rule Designer. Review the chang
 - [ ] A test suite verifies expected results, including the relevant boundary.
 - [ ] Changes are synchronized back to Eclipse and the Git diff is reviewed.
 
-Next: Milestone 11 deploys our own RuleApp to Development and calls it through the console and an external client.
+Next: Milestone 11 covers authoring, testing, and synchronization. Milestone 12 deploys our own RuleApp to Development and calls it through the console and an external client.
